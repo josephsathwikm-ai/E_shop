@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Welcome to Shop{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Welcome to Shop</h1>
+    <p>Browse everyday essentials, add items to your cart, and sign in with the demo login page.</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="{{ url_for('products') }}">Browse Products</a>
+      <a class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.5);" href="{{ url_for('cart') }}">View Cart ({{ cart_count }})</a>
+    </div>
+  </section>
+
+  <div class="section-header">
+    <h2>Featured Products</h2>
+    <a class="btn btn-outline btn-sm" href="{{ url_for('products') }}">View all</a>
+  </div>
+
+  <div class="grid">
+    {% for product in featured %}
+      <article class="card">
+        <div class="product-thumb" style="background: {{ product.color }};">{{ product.badge }}</div>
+        <div class="product-meta">
+          <span class="category-tag">{{ product.category }}</span>
+          <span class="price">${{ "%.2f"|format(product.price) }}</span>
+        </div>
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+          <button class="btn btn-primary" style="width:100%;" type="submit">Add to Cart</button>
+        </form>
+      </article>
+    {% endfor %}
+  </div>
+{% endblock %}
