@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Products - Shop{% endblock %}
+
+{% block content %}
+  <div class="section-header">
+    <h1>Products</h1>
+    <div class="filter-bar">
+      <a class="filter-pill {% if not selected_category %}active{% endif %}" href="{{ url_for('products') }}">All</a>
+      {% for cat in categories %}
+        <a class="filter-pill {% if selected_category == cat %}active{% endif %}" href="{{ url_for('products', category=cat) }}">{{ cat }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="grid">
+    {% for product in products %}
+      <article class="card">
+        <div class="product-thumb" style="background: {{ product.color }};">{{ product.badge }}</div>
+        <div class="product-meta">
+          <span class="category-tag">{{ product.category }}</span>
+          <span class="price">${{ "%.2f"|format(product.price) }}</span>
+        </div>
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+          <button class="btn btn-primary" style="width:100%;" type="submit">Add to Cart</button>
+        </form>
+      </article>
+    {% endfor %}
+  </div>
+{% endblock %}
