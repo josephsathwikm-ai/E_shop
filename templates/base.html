@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Shop{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a class="brand" href="{{ url_for('home') }}">Shop</a>
+        <nav class="nav-links">
+          <a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+          <a href="{{ url_for('products') }}" class="{% if request.endpoint == 'products' %}active{% endif %}">Products</a>
+          <a href="{{ url_for('cart') }}" class="{% if request.endpoint == 'cart' %}active{% endif %}">
+            Cart{% if cart_count %}<span class="badge-count">{{ cart_count }}</span>{% endif %}
+          </a>
+          {% if current_user %}
+            <span class="user-pill">Hi, {{ current_user }}</span>
+            <form method="post" action="{{ url_for('logout') }}">
+              <button class="btn btn-outline btn-sm" type="submit">Log out</button>
+            </form>
+          {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-primary btn-sm">Login</a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-list">
+              {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">Simple Flask Shop Demo</div>
+    </footer>
+  </body>
+</html>
